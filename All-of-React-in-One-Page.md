@@ -85,3 +85,99 @@ const SegmentCard = (props) => {
     );
 }
 ```
+
+### Functional and Class Components
+
+* Diagram link: https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2Fredux-code%2Fmaster%2Fdiagrams%2F04%2Fdiagrams.xml
+* Repo link: https://github.com/nuthanc/react_udemy/tree/seasons/seasons
+* A component is a **Function** or **Class** that **produces HTML to show the user using JSX** and **handles feedback from the user using Event Handlers**
+* How React Used to Be
+  * Only Class-based Components had **state** and **lifecycle methods**
+* But now, with the introduction of Hooks, even Functional Components have state and lifecycle methods
+* Seasons App: D 3-app
+* 2 Components: App and SeasonDisplay
+```txt
+App has code to determine location + month
+SeasonDisplay has code to show different text/icons based on props
+```
+```js
+// index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import SeasonDisplay from './SeasonDisplay';
+import Spinner from './Spinner';
+
+class App extends React.Component {
+    state = { lat: null, errorMessage: '' };
+    
+    componentDidMount(){
+        navigator.geolocation.getCurrentPosition(
+            (position) => this.setState({ lat: position.coords.latitude }),
+            (err) => this.setState({ errorMessage: err.message })
+        );
+    }
+    componentDidUpdate(){
+        console.log("My component was re-rendered");
+    }
+
+    renderContent() {
+        if (this.state.lat && !this.state.errorMessage) {
+            return <SeasonDisplay lat={this.state.lat} />;
+        }
+        if (this.state.errorMessage && !this.state.lat) {
+            return <div>Error: {this.state.errorMessage}</div>
+        }
+        return <Spinner message="Please accept location request" />
+    }
+    render(){
+       return (
+           <div className="border red">
+               {this.renderContent()}
+           </div>
+       );
+    }
+}
+
+ReactDOM.render(
+    <App/>,
+    document.querySelector('#root')
+);
+```
+
+```js
+// SeasonDisplay.js
+import './SeasonDisplay.css'
+import React from 'react';
+const seasonConfig = {
+    summer: {
+        text: "Let's hit the beach",
+        iconName: 'sun'
+    },
+    winter: {
+        text: "Burr, it is chilly",
+        iconName: 'snowflake'
+    }
+}
+const getSeason = (lat, month) => {
+    if(month > 2 && month <9){
+       return lat > 0 ? 'summer' : 'winter';
+    }
+    else{
+        return (lat < 0)? 'summer' : 'winter';
+    }
+}
+
+const SeasonDisplay = (props)=> {
+    const season = getSeason(props.lat, new Date().getMonth());
+    const { text, iconName } = seasonConfig[season];
+    return (
+    <div className={`season-display ${season}`}>
+        <i className={`icon-left massive ${iconName} icon`} />
+        <h1>{text}</h1>
+        <i className={`icon-right massive ${iconName} icon`} />
+    </div>
+    );
+};
+
+export default SeasonDisplay;
+```
