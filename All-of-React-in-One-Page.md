@@ -181,3 +181,22 @@ const SeasonDisplay = (props)=> {
 
 export default SeasonDisplay;
 ```
+* **Flow diagram of state**: D 11
+```txt
+What does it mean when a component mounts?
+
+It might be helpful to understand some of the React vocabularies a little better. When a component is mounted it is being inserted into the DOM. This is when a constructor is called. componentWillMount is pretty much synonymous with a constructor and is invoked around the same time. componentDidMount will only be called once after the first render.
+
+componentWillMount --> render --> componentDidMount
+```
+* Writing the below is equivalent to writing in a constructor
+```js
+class App extends React.Component {
+  state = { lat: null, errorMessage: '' };
+```
+* **Component Lifecycle**: D 13
+  * Before componentDidUpdate, render method will be called. It's not shown in Diagram
+* D 15: Purpose of using different Lifecycle methods
+  * Main are componentDidMount, componentDidUpdate, componentWillUnmount
+  * Best practice to do data loading is in componentDidMount rather than constructor
+* D 14: Rarely used Lifecycle methods
