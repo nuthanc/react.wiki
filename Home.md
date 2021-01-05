@@ -1,6 +1,8 @@
 # My React Wiki
 
-### Basic index.js example
+### Basic JSX
+* https://github.com/nuthanc/react/wiki/Basic-JSX
+
 
 
 
