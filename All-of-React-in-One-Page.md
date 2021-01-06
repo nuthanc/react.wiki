@@ -310,7 +310,7 @@ export default SearchBar;
 * Link: https://www.draw.io/#Uhttps://raw.githubusercontent.com/StephenGrider/redux-code/master/diagrams/06/diagrams.xml
 * Create a new Component called ImageCard
 * The purpose is to show one image by itself
-* D 12
+* D 12: render
 * We get the height in vanilla js like document.querySelector('img').clientHeight
 * But in React, we do it by using 'ref'
 * React Refs: D 13
