@@ -348,6 +348,7 @@ export default ImageCard;
 * We get the height in vanilla js like document.querySelector('img').clientHeight
 * But in React, we do it by using 'ref'
 * React Refs: D 13
+* Refs provide a way to access DOM nodes or React elements created in the render method.
 * We are not assigning to state because it's not going to change over time
 * We need to assign Ref to instance variable
 * The img tag within render is a jsx tag and it gets eventually converted to a DOM element
