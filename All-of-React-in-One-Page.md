@@ -201,7 +201,7 @@ class App extends React.Component {
   * Best practice to do data loading is in componentDidMount rather than constructor
 * D 14: Rarely used Lifecycle methods
 
-### Pics project #Grid #callback #event #bind
+### Pics project #Grid #callback #event #bind #ref
 
 * Get search term from the user and show the fetched images on the screen in a list
 * Diagram link: https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2Fredux-code%2Fmaster%2Fdiagrams%2F05%2Fdiagrams.xml
