@@ -200,3 +200,7 @@ class App extends React.Component {
   * Main are componentDidMount, componentDidUpdate, componentWillUnmount
   * Best practice to do data loading is in componentDidMount rather than constructor
 * D 14: Rarely used Lifecycle methods
+
+### Pics project
+
+* Get search term from user and show the fetched images on the screen in a list
