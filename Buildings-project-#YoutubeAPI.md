@@ -109,6 +109,7 @@ const VideoList = ({videos, onVideoSelect }) => {
 export default VideoList;
 ```
 ```js
+// VideoItem.js
 import './VideoItem.css';
 import React from 'react';
 
