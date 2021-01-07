@@ -4,6 +4,6 @@
 #### [All of React in One Page](https://github.com/nuthanc/react/wiki/All-of-React-in-One-Page)
 
 Documentation still incomplete:
-* Branches to check in react_udemy repo: pics, myBuildings
+* Branches to check in react_udemy repo: myBuildings
 * Next is react repo
 
