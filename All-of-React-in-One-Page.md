@@ -390,7 +390,7 @@ export default ImageCard;
 ### Buildings project #YoutubeAPI #VideoPlayer #Iframe #semantic-ui-grid-row-column
 
 * Diagram link: https://app.diagrams.net/?mode=github#HStephenGrider%2FReduxCodeV2%2Fmaster%2Fdiagrams%2F07%2Fdiagrams.xml
-* Repo link: https://github.com/nuthanc/react_udemy/tree/myBuildings/my_buildings
+* Repo link: https://github.com/nuthanc/react/tree/my_buildings/my_buildings/src/components
 * App Mockup: D 2
 * App Hierarchy and prop details: D 9
 * Components: App contains SearchBar, VideoList and VideoDetail; VideoList contains VideoItem
