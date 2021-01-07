@@ -63,6 +63,7 @@ class App extends React.Component {
 export default App;
 ```
 ```js
+// SearchBar.js
 import React from 'react';
 class SearchBar extends React.Component {
     state = {term: ""}
@@ -91,4 +92,40 @@ class SearchBar extends React.Component {
 }
 
 export default SearchBar;
+```
+```js
+// VideoList.js
+import React from 'react';
+import VideoItem from './VideoItem';
+
+const VideoList = ({videos, onVideoSelect }) => {
+    const renderedList = videos.map((video) => {
+        return <VideoItem key={video.id.videoId} onVideoSelect={onVideoSelect} video={video} />
+    });
+
+    return <div className="ui relaxed divided list">{renderedList}</div>;
+};
+
+export default VideoList;
+```
+```js
+import './VideoItem.css';
+import React from 'react';
+
+const VideoItem = ({video, onVideoSelect }) => {
+    return (
+      <div onClick={() => onVideoSelect(video)} className="video-item item">
+        <img
+          className="ui image"
+          alt={video.snippet.title}
+          src={video.snippet.thumbnails.medium.url}
+        />
+        <div className="content">
+          <div className="header">{video.snippet.title}</div>
+        </div>
+      </div>
+    );
+};
+
+export default VideoItem;
 ```
