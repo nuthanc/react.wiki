@@ -1,4 +1,4 @@
-### Buildings project #YoutubeAPI
+### Buildings project #YoutubeAPI #VideoPlayer #Iframe #semantic-ui-grid-row-column
 
 * Diagram link: https://app.diagrams.net/?mode=github#HStephenGrider%2FReduxCodeV2%2Fmaster%2Fdiagrams%2F07%2Fdiagrams.xml
 * Repo link: https://github.com/nuthanc/react_udemy/tree/myBuildings/my_buildings
@@ -6,6 +6,11 @@
 * App Hierarchy and prop details: D 9
 * Components: App contains SearchBar, VideoList and VideoDetail; VideoList contains VideoItem
 * Axios making request to Youtube API for videos
+* D 6: Youtube API link
+* Can restrict the API key by clicking on Restrict key in the youtube api link and select HTTP referrers as Application restrictions
+* Then Accept requests from these HTTP referrers
+    * Give localhost:3000 for your application
+    * Save
 ```js
 // App.js
 import React from 'react';
@@ -61,6 +66,22 @@ class App extends React.Component {
 }
 
 export default App;
+```
+```js
+// youtube.js
+import axios from 'axios';
+
+const KEY = "AIzaSyCoG1Mx3LBYxKKyoC2T6hBaGbUduFb0jGg";
+
+export const baseParams = {
+  part: 'snippet',
+  maxResults: 5,
+  key: KEY
+};
+
+export default axios.create({
+  baseURL: "https://www.googleapis.com/youtube/v3"
+});
 ```
 ```js
 // SearchBar.js
@@ -129,6 +150,18 @@ const VideoItem = ({video, onVideoSelect }) => {
 };
 
 export default VideoItem;
+```
+```css
+/* VideoItem.css */
+.video-item {
+    display: flex !important;
+    align-items: center !important;
+    cursor: pointer;
+}
+
+.video-item.item img {
+    max-width: 180px;
+}
 ```
 ```js
 // VideoDetail.js
