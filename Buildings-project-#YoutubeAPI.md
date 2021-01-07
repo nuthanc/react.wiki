@@ -1,4 +1,4 @@
-### Buildings project #YoutubeAPI #GoogleConsole
+### Buildings project #YoutubeAPI
 
 * Diagram link: https://app.diagrams.net/?mode=github#HStephenGrider%2FReduxCodeV2%2Fmaster%2Fdiagrams%2F07%2Fdiagrams.xml
 * Repo link: https://github.com/nuthanc/react_udemy/tree/myBuildings/my_buildings
