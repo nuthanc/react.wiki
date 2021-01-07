@@ -1,0 +1,94 @@
+### Buildings project #YoutubeAPI #GoogleConsole
+
+* Diagram link: https://app.diagrams.net/?mode=github#HStephenGrider%2FReduxCodeV2%2Fmaster%2Fdiagrams%2F07%2Fdiagrams.xml
+* Repo link: https://github.com/nuthanc/react_udemy/tree/myBuildings/my_buildings
+* App Mockup: D 2
+* App Hierarchy and prop details: D 9
+* Components: App contains SearchBar, VideoList and VideoDetail; VideoList contains VideoItem
+* Axios making request to Youtube API for videos
+```js
+// App.js
+import React from 'react';
+import SearchBar from './SearchBar';
+import youtube, { baseParams } from '../apis/youtube';
+import VideoList from './VideoList';
+import VideoDetail from './VideoDetail';
+
+class App extends React.Component {
+  state = { videos: [], selectedVideo: null };
+
+  componentDidMount() {
+    this.onTermSubmit('buildings');
+  }
+
+  onTermSubmit = async (term) => {
+    const response = await youtube.get('/search', {
+      params: {
+        ...baseParams,
+        q: term
+      }
+    });
+    this.setState({
+      videos: response.data.items,
+      selectedVideo: response.data.items[0]
+    });
+  };
+
+  onVideoSelect = (video) => {
+    this.setState({selectedVideo: video});
+  };
+
+  render() {
+      return (
+        <div className="ui container" style={{ marginTop: "15px" }}>
+          <SearchBar onFormSubmit={this.onTermSubmit} />
+          <div className="ui grid">
+            <div className="ui row">
+              <div className="eleven wide column">
+                <VideoDetail video={this.state.selectedVideo} />
+              </div>
+              <div className="five wide column">
+                <VideoList
+                  onVideoSelect={this.onVideoSelect}
+                  videos={this.state.videos}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+  }
+}
+
+export default App;
+```
+```js
+import React from 'react';
+class SearchBar extends React.Component {
+    state = {term: ""}
+
+    onFormSubmit = (event) => {
+      event.preventDefault();
+      this.props.onFormSubmit(this.state.term);
+    }
+
+    render(){
+        return (
+          <div className="search-bar ui segment">
+            <form onSubmit={this.onFormSubmit} className="ui form">
+              <div className="field">
+                <label>Video Search</label>
+                <input
+                  type="text"
+                  value={this.state.term}
+                  onChange={e => this.setState({ term: e.target.value })}
+                />
+              </div>
+            </form>
+          </div>
+        );
+    }
+}
+
+export default SearchBar;
+```
