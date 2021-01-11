@@ -1,6 +1,6 @@
 ## My React Wiki order
 
-#### [All of React in One Page](https://github.com/nuthanc/react/wiki/All-of-React-in-One-Page)
+#### [All of React and Redux in One Page](https://github.com/nuthanc/react/wiki/All-of-React-in-One-Page)
 #### [Basic JSX](https://github.com/nuthanc/react/wiki/Basic-JSX)
 #### [Components](https://github.com/nuthanc/react/wiki/Components)
 #### [Pics project #Grid #callback #event #bind #async-await](https://github.com/nuthanc/react/wiki/Pics-project-%23Grid-%23callback-%23event-%23bind-%23ref-%23async-await)
