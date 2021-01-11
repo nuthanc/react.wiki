@@ -8,6 +8,4 @@
 #### [Redux basics](https://github.com/nuthanc/react/wiki/Redux-basics)
 #### [Songs project](https://github.com/nuthanc/react/wiki/Songs-Project)
 
-* Refs provide a way to access DOM nodes or React elements created in the render method
-* Check out pics project for this
 
