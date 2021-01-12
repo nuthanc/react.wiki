@@ -195,8 +195,69 @@ export default connect(mapStateToProps, {selectSong})(SongList);
 ```
 ```js
 // SongDetail.js
+import React from 'react';
+import { connect } from 'react-redux';
+
+const SongDetail = ({song}) => {
+    if(!song){
+        return <div>Select a Song</div>
+    }
+    return (
+      <div>
+        <h3>Details for:</h3>
+        <p>
+            Title: {song.title}
+            <br/>
+            Duration: {song.duration}
+        </p>
+      </div>
+    );
+};
+
+const mapStateToProps = (state) => {
+    return { song: state.selectedSong};
+}; 
+
+export default connect(mapStateToProps)(SongDetail);
+```
+```js
+// Action's index.js
+// Action Creator
+export const selectSong = (song) => {
+    // Return an Action
+    return {
+        type: 'SONG_SELECTED',
+        payload: song
+    };
+};
+```
+```js
+// Reducer's index.js
+import { combineReducers } from 'redux';
 
 
+const songsReducer = () => {
+    return [
+        { title: 'No Scrubs', duration: '4:05' },
+        { title: 'Macarena', duration: '2:25' },
+        { title: 'All Star', duration: '3:20' },
+        { title: 'I Want It That Way', duration: '4:45' },
+    ];
+};
+
+const selectedSongReducer = (selectedSong=null, action) => {
+    if(action.type === 'SONG_SELECTED'){
+        return action.payload;
+    }
+
+    return selectedSong;
+};
+
+export default combineReducers({
+    songs: songsReducer,
+    selectedSong: selectedSongReducer
+});
+```
 ### Redux exercise
 * Done in branch redux_exercise
 * In exercise, reducer should have one more argument other than action, if action modifies that argument.
