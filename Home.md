@@ -7,5 +7,6 @@
 #### Buildings project #YoutubeAPI #VideoPlayer #Iframe
 #### Redux basics
 #### Songs project
+* Explanation on Connect and Provider
 
 
