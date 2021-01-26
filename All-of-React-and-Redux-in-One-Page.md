@@ -1365,3 +1365,178 @@ await Promise.all(usersIds.map(id => dispatch(fetchUser(id))))
 * Action creators within Action creators
 * Reducers having state as first argument
 * Switch syntax in Reducers and ... syntax to append and create a new state
+```js
+// src's index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import {Provider} from 'react-redux';
+import {createStore, applyMiddleware} from 'redux';
+import thunk from 'redux-thunk';
+
+import App from './components/App';
+import reducers from './reducers';
+
+const store = createStore(reducers, applyMiddleware(thunk));
+
+ReactDOM.render(
+    <Provider store={store}>
+        <App/>
+    </Provider>,
+    document.querySelector('#root')
+);
+```
+
+```js
+// apis's jsonPlaceholder.js
+import axios from 'axios';
+
+export default axios.create({
+    baseURL: 'https://jsonplaceholder.typicode.com'
+});
+```
+
+```js
+// components's PostList.js
+import React from 'react';
+import { connect } from 'react-redux';
+import { fetchPostsAndUsers } from '../actions';
+import UserHeader from './UserHeader';
+
+class PostList extends React.Component {
+    componentDidMount() {
+        this.props.fetchPostsAndUsers();
+    }
+
+    renderList(){
+        return this.props.posts.map(post => {
+            return (
+                <div className="item" key={post.id}>
+                    <i className="large middle aligned icon user" />
+                    <div className="content">
+                        <div className="description">
+                            <h2>{post.title}</h2>
+                            <p>{post.body}</p>
+                        </div>
+                        <UserHeader userId={post.userId}/>
+                    </div>
+                </div>
+            );
+        })
+    }
+
+    render(){
+        return <div className="ui relaxed divided list">{this.renderList()}</div>;
+    }
+}
+
+const mapStateToProps = (state) => {
+    return { posts: state.posts };
+}
+
+export default connect(mapStateToProps, {fetchPostsAndUsers})(PostList);
+```
+
+```js
+// components's UserHeader.js
+import React from 'react';
+import { connect } from 'react-redux';
+
+class UserHeader extends React.Component {
+    
+    render(){
+        const { user } = this.props;
+        if(!user){
+            return null;
+        }
+        return <div className="header">{user.name}</div>;
+    }
+}
+
+const mapStateToProps = (state, ownProps) => {
+    return { user: state.users.find(user => user.id === ownProps.userId) }
+};
+
+export default connect(mapStateToProps)(UserHeader);
+```
+
+```js
+// components's App.js
+import React from 'react';
+import PostList from './PostList';
+
+const App = () => {
+    return (
+    <div className="ui container"><PostList/></div>
+    );
+};
+
+export default App;
+```
+
+```js
+// actions's index.js
+import _ from 'lodash';
+import jsonPlaceholder from '../apis/jsonPlaceholder';
+
+export const fetchPostsAndUsers = () => async (dispatch, getState) => {
+    await dispatch(fetchPosts());
+    _.chain(getState().posts)
+        .map('userId')
+        .uniq()
+        .forEach(id => dispatch(fetchUser(id)))
+        .value(); 
+}
+
+export const fetchPosts = () =>  async dispatch => {
+    const response = await jsonPlaceholder.get('/posts');
+    dispatch({type: 'FETCH_POSTS', payload: response.data });
+};
+
+export const fetchUser = (id) => async dispatch => {
+    const response = await jsonPlaceholder.get(`/users/${id}`);
+    dispatch({type: 'FETCH_USER', payload: response.data});
+};
+
+// export const fetchUser = id => dispatch => _fetchUser(id, dispatch);
+
+// const _fetchUser = _.memoize(async (id, dispatch) => {
+//   const response = await jsonPlaceholder.get(`/users/${id}`);
+//   dispatch({ type: "FETCH_USER", payload: response.data });
+// });
+```
+
+```js
+// reducers's usersReducer.js
+export default (state = [], action) => {
+    switch(action.type){
+        case 'FETCH_USER':
+            return [...state, action.payload];
+        default:
+            return state;
+    }
+};
+```
+
+```js
+// reducers's index.js
+import { combineReducers } from 'redux';
+import postsReducer from './postsReducer';
+import usersReducer from './usersReducer';
+
+export default combineReducers({
+    posts: postsReducer,
+    users: usersReducer
+});
+```
+
+```js
+// reducers's postsReducer.js
+export default (state = [], action) => {
+    switch(action.type) {
+        case 'FETCH_POSTS':
+            return action.payload;
+        default:
+            return state;
+    }
+};
+```
