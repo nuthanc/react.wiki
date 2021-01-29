@@ -17,3 +17,8 @@
 ### Side-effects
 * Anything that affects something outside of the scope of the current function that's being executed(e.g, Network requests, pushing an element to an array that was passed as a parameter to the function etc) 
 * Antonym for this are Pure functions
+
+### Requirement for Redux-Thunk middleware
+* For asynchronous action creators
+* Redux-Thunk gives control to Action creators about when to dispatch actions
+* Without this, Action creators gets called and action gets dispatched without the data being fetched
