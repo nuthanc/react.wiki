@@ -1,4 +1,4 @@
-### Explanation:
+### Streams project Explanation:
 
 * Check Resume for details
 * Publishing Live Stream: OBS app is used for this
