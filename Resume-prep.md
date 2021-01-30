@@ -22,3 +22,8 @@
 * For asynchronous action creators
 * Redux-Thunk gives control to Action creators about when to dispatch actions
 * Without this, Action creators gets called and action gets dispatched without the data being fetched
+
+### Single Page Application
+* We are loading a single HTML document
+* Even when navigating, we are not reloading the Page but just rerendering
+* React-Router, history object plays a huge role in this
