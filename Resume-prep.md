@@ -18,7 +18,7 @@
 * Anything that affects something outside of the scope of the current function that's being executed(e.g, Network requests, pushing an element to an array that was passed as a parameter to the function etc) 
 * Antonym for this are Pure functions
 
-### Requirement for Redux-Thunk middleware
+### Why Redux-Thunk middleware
 * For asynchronous action creators
 * Redux-Thunk gives control to Action creators about when to dispatch actions
 * Without this, Action creators gets called and action gets dispatched without the data being fetched
@@ -27,3 +27,8 @@
 * We are loading a single HTML document
 * Even when navigating, we are not reloading the Page but just rerendering
 * React-Router, history object plays a huge role in this
+
+### Why Redux-Form
+* Without this, we should do setState in onChange and state in value of inputs
+* With Redux-Form, reducers, action creators and props are automatically wired up for us
+* We just need to use them in onChange and value of inputs
