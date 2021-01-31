@@ -46,3 +46,10 @@
 * Also programmatic navigation if needed is done in the Action Creator itself
 * Any time the state changes, the Provider automatically notifies the Connect component
 * Connect uses a function(which we name mapStateToProps) to get specific data out of Redux store
+
+### Design Pattern
+* Keep render as small as possible(Use helper functions like renderList, which in turn can use helper functions)
+* In Reducers, don't mutate the state. Use spread operator, omit, mapKeys and key interpolation syntax({ ...state, [action.payload.id]: action.payload })
+* Use constant types for Action to avoid making any mistakes while sending in Action Creators
+* Programmatic navigation done using history object
+* Reusable component of StreamForm for both StreamCreate and StreamEdit(provides special initialValues prop, props passed must have same name as that provided in Field name)
