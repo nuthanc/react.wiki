@@ -32,3 +32,17 @@
 * Without this, we should do setState in onChange and state in value of inputs
 * With Redux-Form, reducers, action creators and props are automatically wired up for us
 * We just need to use them in onChange and value of inputs
+
+### Action Reducer and Connect flow
+* Action Creator is made available in the Component using connect
+* If not passed to connect, the Action Creator alone cannot update the reducers
+* connect automatically calls dispatch function for us for the action creators provided in the argument whenever it is called in the props.actionCreator of the component
+* Action Creator is called in componentDidMount
+* Action Creator returns an object or a function(in case of Asynchronous action)
+* In case of Asynchronous, Network Requests are made in the Action Creator
+* Using the dispatch function provided by Redux-thunk, we can call it when a Response is obtained
+* The action dispatched is sent to the Reducer and the state is updated
+* Also programmatic navigation if needed is done in the Action Creator itself
+* Reducer's job is to update the state and return it
+* Any time the state changes, the Provider automatically notifies the Connect component
+* Connect uses a function(which we name mapStateToProps) to get specific data out of redux store
