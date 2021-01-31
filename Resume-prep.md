@@ -42,7 +42,7 @@
 * Network Requests are made in the Action Creator
 * Using the dispatch function provided by Redux-thunk, we can call it when a Response is obtained
 * The action dispatched is sent to the Reducer and the state is updated
-* Also programmatic navigation if needed is done in the Action Creator itself
 * Reducer's job is to update the state and return it
+* Also programmatic navigation if needed is done in the Action Creator itself
 * Any time the state changes, the Provider automatically notifies the Connect component
-* Connect uses a function(which we name mapStateToProps) to get specific data out of redux store
+* Connect uses a function(which we name mapStateToProps) to get specific data out of Redux store
