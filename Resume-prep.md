@@ -39,7 +39,7 @@
 * connect automatically calls dispatch function for us for the action creators provided in the argument whenever it is called in the props.actionCreator of the component
 * Action Creator is called in componentDidMount
 * Action Creator returns an object or a function(in case of Asynchronous action)
-* In case of Asynchronous, Network Requests are made in the Action Creator
+* Network Requests are made in the Action Creator
 * Using the dispatch function provided by Redux-thunk, we can call it when a Response is obtained
 * The action dispatched is sent to the Reducer and the state is updated
 * Also programmatic navigation if needed is done in the Action Creator itself
