@@ -3,12 +3,13 @@
 * Diagram 9-vs:
   * Props System: Gets data from a parent component to a **direct** child component
   * Context System: Gets data from a parent component to **any** nested child component
-* Diagram 10-vs:
-* D 11-vs:
+* Diagram 10-vs: buttonText from App -> Header -> Button
+* D 11-vs: buttonText directly from App -> Button
 
 ### An App with Context
 * D 1-mock:
-* D 2-mock: Components
+* D 2-mock: Components(App, UserCreate, Field, Button)
+![App mock](https://github.com/nuthanc/png-github/blob/master/imp-screenshots/screenshot.png)
 * D 2-props: Using Props system
 * D 2-context: Using Context system
 * npx create-react-app translate
