@@ -7,6 +7,7 @@
   * Header
   * SearchBar
   * Footer
+* React Lifecycle: https://www.w3schools.com/react/react_lifecycle.asp
 * Example of props.children
 ```js
 // index.js
