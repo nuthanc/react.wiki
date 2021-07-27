@@ -5,3 +5,16 @@
 * Use {} to call JS related things in JSX
 * Render: Show it to the screen
 * State and LifeCycle methods to update content on screen and run code at specific points in time respectively
+* Mounting: Placing the component into the DOM
+  * constructor
+  * getDerivedStateFromProps
+  * render
+  * componentDidMount
+* Updating
+  * getDerivedStateFromProps
+  * shouldComponentUpdate
+  * render
+  * getSnapShotBeforeUpdate
+  * componentDidUpdate
+* Unmounting: When the Component is removed from the DOM
+  * componentWillUnmount
