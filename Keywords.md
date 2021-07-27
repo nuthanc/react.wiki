@@ -1,5 +1,7 @@
 ### Keywords for React and Redux
 
-* Components: Function which imports react and renders JSX
+* Components: Function or Class which imports react and renders JSX
+  * Block of JSX with a purpose which is reusable and configurable using props
 * Use {} to call JS related things in JSX
 * Render: Show it to the screen
+* State and LifeCycle methods to update content on screen and run code at specific points in time respectively
