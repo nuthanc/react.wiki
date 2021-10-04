@@ -16,6 +16,7 @@
   * Default behavior of form input's ENTER is to submit to backend server
 * **Callback** of onSearchSubmit **passed to SearchBar from App**
   * For this, we need App to be Class based since we are passing this.onSearchSubmit as prop, where onSearchSubmit is a method of App
+  * This also can be done using Hooks(https://stackoverflow.com/a/60315004)
 ```js
 // App.js
 import React from 'react';
