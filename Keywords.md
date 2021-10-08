@@ -22,9 +22,21 @@
 * input's onChange and value properties
 * In onChange, setState in callback function using e.target.value
 * event.preventDefault in form submissions
+* React Hooks: State and Lifecycle methods in Functional Components
+  * useState and useEffect
+  * useEffect acts as componentDidMount and componentDidUpdate based on the second argument passed to useEffect
 * Redux: State Management Library
   * Action Creators
   * Actions
   * Dispatch
   * Reducers
   * State
+* Redux-thunk for Async Action Creators
+  * Actions Creators return Function or Action object
+  * If Function is returned, then it gets called with dispatch and getState, thereby can dispatch at a later time when response is obtained
+
+### Format in React Apps
+
+* App.js
+  * callback and passing down callbacks to Child components
+  * Updating state in callbacks
