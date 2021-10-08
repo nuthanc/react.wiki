@@ -27,8 +27,8 @@
   * useEffect acts as componentDidMount and componentDidUpdate based on the second argument passed to useEffect
 * Redux: State Management Library
   * Action Creators
-  * Actions
-  * Dispatch
+  * Actions: Object with type which is mandatory and optional payload
+  * Dispatch: Pure Function which receives initialState and action and updatesand returns the state
   * Reducers
   * State
 * Redux-thunk for Async Action Creators
