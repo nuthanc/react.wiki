@@ -31,6 +31,7 @@
   * Dispatch: Pure Function which receives initialState and action and updatesand returns the state
   * Reducers
   * State
+* Provider and connect: Provider automatically calls connect upon state change
 * Redux-thunk for Async Action Creators
   * Actions Creators return Function or Action object
   * If Function is returned, then it gets called with dispatch and getState, thereby can dispatch at a later time when response is obtained
@@ -40,3 +41,9 @@
 * App.js
   * callback and passing down callbacks to Child components
   * Updating state in callbacks
+
+### Format in React-Redux Apps
+
+* index.js
+  * Calls App with Provider as parent and store as props to Provider
+  * store takes reducers as argument and applyMiddleware as second argument(redux-thunk)
