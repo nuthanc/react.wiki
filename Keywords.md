@@ -18,3 +18,13 @@
   * componentDidUpdate
 * Unmounting: When the Component is removed from the DOM
   * componentWillUnmount
+* Change state using this.setState({<property>: <value>}) and access using this.state.<property>
+* input's onChange and value properties
+* In onChange, setState in callback function using e.target.value
+* event.preventDefault in form submissions
+* Redux: State Management Library
+  * Action Creators
+  * Actions
+  * Dispatch
+  * Reducers
+  * State
