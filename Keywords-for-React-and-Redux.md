@@ -32,6 +32,7 @@
   * Reducers
   * State
 * Provider and connect: Provider automatically calls connect upon state change
+  * connect's 1st argument is mapStateToProps and 2nd argument is object of action creators
 * Redux-thunk for Async Action Creators
   * Actions Creators return Function or Action object
   * If Function is returned, then it gets called with dispatch and getState, thereby can dispatch at a later time when response is obtained
@@ -44,6 +45,15 @@
 
 ### Format in React-Redux Apps
 
+* State is changed from Action Creators in React-Redux Apps
 * index.js
   * Calls App with Provider as parent and store as props to Provider
   * store takes reducers as argument and applyMiddleware as second argument(redux-thunk)
+* App.js
+  * Router component with history object passed as props
+    * Generally history object is required for redirection in Action creators
+    * But here, Router listens to history object for changes to the URL
+  * Header, Switch and Route within the Switch
+* Other Components
+  * callback passed to Reusable Components
+  * callback contains Action Creators to change the state
