@@ -26,7 +26,7 @@
 * React Hooks: State and Lifecycle methods in Functional Components
   * useState and useEffect
   * useEffect acts as componentDidMount and componentDidUpdate based on the second argument passed to useEffect
-    * If second argument is not provided, it gets called continuously
+    * If second argument is not provided, it gets called on mount and whenever the state changes
     * If second argument is [], it behaves as componentDidMount
     * If there is a value in second argument's array and it changes, it behaves as componentDidUpdate
 * Redux: State Management Library
